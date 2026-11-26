@@ -21,11 +21,9 @@ It is recommended to un-fuse weapons before un-installtion.
 
 ## Usage
 
-Salute the silver pool to fuse weapons. Fusion will only be possible once all weapons are unlocked.
+Salute the silver pool to fuse weapons. The top row is the Primary (Attacks moveset) and the bottom row is the Secondary (Specials moveset). Fusion will only be possible once all weapons are unlocked.
 
-Fusion can only be performed in the Crossroads training grounds.
-
-If it feels like the fusion didn't apply properly try starting a run/reloading the room. If it still seems bugged would really appreciate a bug report :).
+It is recommended to not use the vanilla weapon/aspect selection menu if you've got a weapon fused already. If it looks like a fusion/undo-fusion didn't apply properly try starting a run or reloading the room. If it still seems bugged would really appreciate a bug report :).
 
 ![Pool Interact](images/pool.png)
 
