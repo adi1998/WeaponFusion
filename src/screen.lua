@@ -941,12 +941,7 @@ function mod.FuseAndExit(screen)
 			local completeSoundId =  game.PlaySound({Name = "/SFX/Player Sounds/NyxTurboBoost"})
 			game.SetVolume({Id = completeSoundId, Value = 0.8})
 			game.Flash({ Id = screen.Components.UnfuseHoldButtonGraphic.Id, Speed = 0.8, MinFraction = 0.1, MaxFraction = 0.3, Color = game.Color.White })
-			mod.UnequipWeapons()
-			FusionSaveData.last_primary = "WeaponStaffSwing"
-			FusionSaveData.last_secondary = "WeaponStaffSwing"
-			FusionSaveData.last_aspect = "None"
-			UnfuseWeapons()
-			mod.EquipWeapons()
+			UnfuseHelper()
 			game.RequestPreRunLoadoutChangeSave()
 			mod.CloseWeaponFusionScreen(screen)
 			return

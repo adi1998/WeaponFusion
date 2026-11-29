@@ -839,3 +839,23 @@ modutil.mod.Path.Wrap("CheckPoseidonSplash", function (base, victim, functionArg
     end
     return base(victim, functionArgs, triggerArgs)
 end)
+
+function UnfuseHelper(weaponName)
+    weaponName = weaponName or "WeaponStaffSwing"
+    mod.UnequipWeapons()
+    FusionSaveData.last_primary = weaponName
+    FusionSaveData.last_secondary = weaponName
+    FusionSaveData.last_aspect = "None"
+    UnfuseWeapons()
+    mod.EquipWeapons()
+end
+
+modutil.mod.Path.Wrap("PickupWeaponKit", function (base, weaponKit, ...)
+    UnfuseHelper(weaponKit.Name)
+    return base(weaponKit, ...)
+end)
+
+modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function (base, args)
+    UnfuseHelper(args.WeaponName)
+    return base(args)
+end)
