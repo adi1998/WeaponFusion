@@ -153,6 +153,14 @@ local traitTextList = {
         Description = "Your {$Keywords.Attack} stays within reach, and explodes after landing your {$Keywords.SpecialSet} or {#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.",
     },
 
+    -- Stat lines
+    {
+        Id = "WeaponFusion_SequentialAttackBasedamageIncrease1",
+        InheritFrom = "BaseStatLine",
+        DisplayName = "{!Icons.Bullet}{#PropertyFormat}{$Keywords.BaseDamage} increase:",
+        Description = "{#UpgradeFormat}+{$TooltipData.WeaponFusion_BonusPower}",
+    },
+
     -- YM aspects
     {
         Id = "StaffAspectofYoungMelinoe_Secondary",

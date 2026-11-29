@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Increase Power up per Attack for the Skull's Minor Aspect of Melinoe.
+- Adjust Skull's Minor Aspect of Melinoe boon description.
+
 ## [1.8.1] - 2026-11-26
 
 - Reduce Hel special's homing when fired from Trick Knives.

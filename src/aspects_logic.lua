@@ -1123,12 +1123,12 @@ modutil.mod.Path.Wrap("CalculateBaseDamageAdditions", function (base, attacker, 
 		if game.SessionMapState[_PLUGIN.guid .. "AmmoVolleyMap"] and game.SessionMapState[_PLUGIN.guid .. "AmmoVolleyMap"][weaponName]
 			and game.SessionMapState[_PLUGIN.guid .. "AmmoVolleyMap"][weaponName][triggerArgs.SourceProjectileVolley] then
 				local traitData = game.GetHeroTrait("LobAmmoBoostAspect_Secondary")
-				local power = traitData.AddOutgoingDamageModifiers.MissingAmmoBaseDamageAddition
+				local power = traitData.WeaponFusion_BonusPower
 				damageAddition = damageAddition + power * game.SessionMapState[_PLUGIN.guid .. "AmmoVolleyMap"][weaponName][triggerArgs.SourceProjectileVolley]
 		end
 		if game.SessionMapState[_PLUGIN.guid .. "AmmoProjectileIdMap"] and game.SessionMapState[_PLUGIN.guid .. "AmmoProjectileIdMap"][triggerArgs.ProjectileId] then
 			local traitData = game.GetHeroTrait("LobAmmoBoostAspect_Secondary")
-			local power = traitData.AddOutgoingDamageModifiers.MissingAmmoBaseDamageAddition
+			local power = traitData.WeaponFusion_BonusPower
 			damageAddition = damageAddition + power * game.SessionMapState[_PLUGIN.guid .. "AmmoProjectileIdMap"][triggerArgs.ProjectileId]
 		end
 		return damageAddition

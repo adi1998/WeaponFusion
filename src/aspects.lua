@@ -3185,7 +3185,7 @@ mod.AspectTraitData = {
 			{
 				{
 					Path = {"CurrentRun", "Hero", "TraitDictionary"},
-					HasNone = { "LobAmmoBoostAspect", "LobImpulseAspect" },
+					HasNone = { "LobCloseAttackAspect", "LobImpulseAspect" },
 				}
 			},
 			Name = "LobAmmoBoostAspect_Secondary_NonSkullPrimary"
@@ -3214,7 +3214,7 @@ mod.AspectTraitData = {
 			},
 			Perfect =
 			{
-				Multiplier = 7,
+				Multiplier = 6,
 			},
 		},
 		Icon = "Hammer_Lob_13",
@@ -3249,6 +3249,18 @@ mod.AspectTraitData = {
 		{
 			"AmmoDamageStatDisplay1",
 		},
+		WeaponFusion_BonusPower = { BaseValue = 10 },
+		CustomStatLinesWithGameStateRequirements =
+		{
+			"WeaponFusion_SequentialAttackBasedamageIncrease1",
+			GameStateRequirements =
+			{
+				{
+					Path = {"CurrentRun", "Hero", "TraitDictionary"},
+					HasNone = { "LobCloseAttackAspect", "LobImpulseAspect" },
+				}
+			},
+		},
 		ExtractValues =
 		{
 			{
@@ -3256,6 +3268,11 @@ mod.AspectTraitData = {
 				ExtractAs = "DamageIncrease",
 				IncludeSigns = true
 			},
+			{
+				Key = "WeaponFusion_BonusPower",
+				ExtractAs = "WeaponFusion_BonusPower",
+				IncludeSigns = true,
+			}
 		},
 		PropertyChanges =
 		{

@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "TraitTrayLogic.lua"
+pattern = '''
+if traitData.DreamRunStatLines ~= nil and CurrentRun and CurrentRun.IsDreamRun then
+'''
+position = "before"
+payload = '''
+--#region modified by WeaponFusion to show custom conditional stat lines
+if traitData.CustomStatLinesWithGameStateRequirements and IsGameStateEligible(nil, traitData.CustomStatLinesWithGameStateRequirements) then
+    targetStatLines = traitData.CustomStatLinesWithGameStateRequirements
+end
+--#endregion
+'''
+match_indent = true
+times = 1
