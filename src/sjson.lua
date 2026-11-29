@@ -262,7 +262,7 @@ sjson.hook(guiFile, function (data)
     return data
 end)
 
-local guiAnimationFile = rom.path.combine(rom.paths.Context, "Game\\Animations\\GUI_Screens_VFX.sjson")
+local guiAnimationFile = rom.path.combine(rom.paths.Content(), "Game\\Animations\\GUI_Screens_VFX.sjson")
 
 local buttonGraphic = {
     {
@@ -388,7 +388,7 @@ local daggerTargetGreen = {
 	},
 }
 
-local daggerVfxFile = rom.path.combine(rom.paths.Context, "Game\\Animations\\Melinoe_Dagger_VFX.sjson")
+local daggerVfxFile = rom.path.combine(rom.paths.Content(), "Game\\Animations\\Melinoe_Dagger_VFX.sjson")
 
 sjson.hook(daggerVfxFile, function (data)
     for index, value in ipairs(daggerTargetGreen) do
