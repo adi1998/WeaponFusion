@@ -1010,8 +1010,3 @@ game.HubRoomData.Hub_PreRun.ObstacleData[558210].SpecialInteractGameStateRequire
 		}
 	}
 }
-
-if game.CurrentRun then
-	-- print(mod.dump(game.TraitData.LobAmmoBoostAspect_Secondary))
-	print(mod.dump(game.GetHeroTrait("LobAmmoBoostAspect_Secondary")))
-end
