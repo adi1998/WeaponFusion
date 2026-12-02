@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pan + Hel fire Specials in a fan pattern.
+
 ## [1.9.0] - 2026-12-02
 
 - Increase Power up per Attack for the Skull's Minor Aspect of Melinoe.

@@ -115,7 +115,9 @@ game.TraitData.DaggerHomingThrowAspect.ChargeStageModifiersArray = game.CombineT
 
 modutil.mod.Path.Wrap("SuitSeekThread", function (base, weaponData, stageData)
     if game.HeroHasTrait("DaggerHomingThrowAspect") then
-        weaponData.MaxTargets = 6 + 5
+        local traitData = game.GetHeroTrait("DaggerHomingThrowAspect")
+        local numExtraProjectiles = game.GetRarityValue(traitData.Rarity)
+        weaponData.MaxTargets = 6 + numExtraProjectiles
     else
         weaponData.MaxTargets = 6
     end
@@ -133,12 +135,14 @@ function mod.FirePanLobGun(triggerArgs, functionArgs)
         Type = "Projectile",
     })
 
-    local spread = 80
+    derivedValues.PropertyChanges.MaxAdjustRate = 0.7
+
+    local spread = 90
 
     for i=1, functionArgs.NumProjectiles do
         game.CreateProjectileFromUnit({ WeaponName = propertyWeapon, Name = functionArgs.ProjectileName, Id = game.CurrentRun.Hero.ObjectId,
             Angle = startAngle - spread/2 + (i - 1) * spread/(math.ceil(functionArgs.NumProjectiles) - 1 ), DataProperties = derivedValues.PropertyChanges, ThingProperties = derivedValues.ThingPropertyChanges })
-        game.wait(0.2)
+        game.wait(0.1)
     end
 end
 
