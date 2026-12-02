@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-02
+
 - Increase Power up per Attack for the Skull's Minor Aspect of Melinoe.
 - Update Skull's Minor Aspect of Melinoe boon description whenever the custom implementation is in effect.
 - Interacting with a vanilla weapon in the Crossroads while a fusion is active will unfuse that weapon.
@@ -289,7 +291,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.8.1...HEAD
+[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.9.0...HEAD
+[1.9.0]: https://github.com/adi1998/WeaponFusion/compare/1.8.1...1.9.0
 [1.8.1]: https://github.com/adi1998/WeaponFusion/compare/1.8.0...1.8.1
 [1.8.0]: https://github.com/adi1998/WeaponFusion/compare/1.7.2...1.8.0
 [1.7.2]: https://github.com/adi1998/WeaponFusion/compare/1.7.1...1.7.2
