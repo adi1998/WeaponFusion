@@ -552,7 +552,7 @@ function mod.MarkAdditionalDaggerTarget(triggerArgs, weaponName, dropLocation, t
 							if not game.ActiveEnemies[id].ActiveEffects[traitArgs.IndicatorEffect] then
 								targetsUsed = targetsUsed + 1
 							end
-							local markImage = game.SpawnObstacle({ Name = "BlankObstacle" })
+							local markImage = game.SpawnObstacle({ Name = "BlankObstacle", DestinationId = enemyIds[i] })
 							game.SetAnimation({ Name = _PLUGIN.guid .. "DaggerMarkStatus_Green", DestinationId = markImage })
 							game.Attach({ Id = markImage, DestinationId = enemyIds[i] })
 							table.insert( game.MapState[_PLUGIN.guid .. "AdditionalTargetIds"], enemyIds[i] )
@@ -608,7 +608,7 @@ function mod.StartDaggerPrimaryRepeatThread(startX, startY, angle, args)
 	game.Destroy({ Id = game.MapState[_PLUGIN.guid.."MarkedDaggerTargetId"]  })
 	game.Destroy({ Ids = game.MapState[_PLUGIN.guid .. "AdditionalMarkIds"]  })
 	game.MapState[_PLUGIN.guid .. "MarkDaggerEnemyId"] = nil
-	game.MapState[_PLUGIN.guid.."MarkedDaggerTargetId"] = nil
+	game.MapState[_PLUGIN.guid .. "MarkedDaggerTargetId"] = nil
 	game.MapState[_PLUGIN.guid .. "AdditionalTargetIds"] = {}
 	game.MapState[_PLUGIN.guid .. "AdditionalMarkIds"] = {}
 
@@ -687,10 +687,6 @@ function mod.StartDaggerPrimaryRepeatThread(startX, startY, angle, args)
 					DataProperties = derivedValues.PropertyChanges, ThingProperties = derivedValues.ThingPropertyChanges,
 					Angle = addAngle + 180
 				})
-				local streakAnchor = game.SpawnObstacle({ Name = "BlankObstacle", DestinationId = id })
-				game.SetAngle({ Id = streakAnchor, Angle = addAngle })
-				game.CreateAnimation({ Name = additionalTargetData.Vfx, DestinationId = streakAnchor})
-				game.thread( game.DestroyOnDelay, {streakAnchor}, 0.2 )
 			end
 		end
 		game.Destroy({ Id = dropLocation })

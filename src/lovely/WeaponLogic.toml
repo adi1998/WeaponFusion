@@ -1,0 +1,37 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "WeaponLogic.lua"
+pattern = '''
+local markImage = SpawnObstacle({ Name = "BlankObstacle", DestinationId = targetId })
+'''
+position = "at"
+payload = '''
+local markImage = SpawnObstacle({ Name = "BlankObstacle", DestinationId = enemyIds[i] }) -- patched by WeaponFusion for potential crash fix
+'''
+match_indent = true
+times = 1
+
+[[patches]]
+[patches.pattern]
+target = "WeaponLogic.lua"
+pattern = '''
+local streakAnchor = SpawnObstacle({ Name = "BlankObstacle", DestinationId = id })
+SetAngle({ Id = streakAnchor, Angle = angle })
+CreateAnimation({ Name = additionalTargetData.Vfx, DestinationId = streakAnchor})
+thread( DestroyOnDelay, {streakAnchor}, 0.2 )
+'''
+position = "at"
+payload = '''
+if not HeroHasTrait("StaffSelfHitAspect_Secondary") then
+    local streakAnchor = SpawnObstacle({ Name = "BlankObstacle", DestinationId = id })
+    SetAngle({ Id = streakAnchor, Angle = angle })
+    CreateAnimation({ Name = additionalTargetData.Vfx, DestinationId = streakAnchor})
+    thread( DestroyOnDelay, {streakAnchor}, 0.2 )
+end
+'''
+match_indent = true
+times = 1

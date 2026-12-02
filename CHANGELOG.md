@@ -5,6 +5,7 @@
 - Increase Power up per Attack for the Skull's Minor Aspect of Melinoe.
 - Adjust Skull's Minor Aspect of Melinoe boon description whenever the custom implementation is in effect.
 - Interacting with a vanilla weapon in the Crossroads while a fusion is active will unfuse that weapon.
+- Potential crash fix for Morigan plus Momus.
 
 ## [1.8.1] - 2026-11-26
 
