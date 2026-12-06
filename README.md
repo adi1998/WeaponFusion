@@ -46,6 +46,8 @@ Note: During same weapon fusion, if any hidden aspect is fused as a primary it w
 - Persephone plus Hel: Sprouted charge buildup increases the ᘯSpecial duration instead.
 - Minor Aspect of Medea loads a skull on every regular attack for non Skull weapons upto a max of 4 which can only be detonated by using the Special.
 - Skull's Minor Aspect of Melinoe increases Power after every Attack for every Weapon/Aspect without ammo. Resets every 4th Attack.
+- Skull ammo can be collected by dashing in addition to firing the special for non skull special fusions.
+- Skull special (except Hel) can trigger Inverted Blaze for the Torch Attacks.
 
 ## Some limitations
 
