@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Pan + Hel fire Specials in a fan pattern.
+- Inverted Blaze (Torch hammer) is now also triggered by the Skull Special (excluding Hel Special).
 
 ## [1.9.0] - 2026-12-02
 

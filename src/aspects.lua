@@ -4171,3 +4171,5 @@ game.OverwriteTableKeys(game.ProjectileData, {
 		IsNotExProjectile = true
 	}
 })
+
+game.TraitData.TorchEnhancedAttackTrait.OnWeaponFiredFunctions.ValidWeapons = {"WeaponBlink", "WeaponSprint", "WeaponLobSpecial"}

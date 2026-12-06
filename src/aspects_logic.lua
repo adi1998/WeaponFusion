@@ -1157,3 +1157,10 @@ function mod.UpdateAmmoPowerAnimation()
 		game.CreateAnimation({Name = animations[game.SessionMapState[_PLUGIN.guid .. "AmmoBoostCount"]], DestinationId = game.CurrentRun.Hero.ObjectId})
 	end
 end
+
+modutil.mod.Path.Wrap("TorchSprintRecall", function (base, weaponData, functionArgs, triggerArgs)
+	if game.HeroHasTrait("LobGunAspect_Secondary") and triggerArgs.name == "WeaponLobSpecial" then
+		return
+	end
+	return base(weaponData, functionArgs, triggerArgs)
+end)
