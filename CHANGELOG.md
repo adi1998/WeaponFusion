@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-11
+
 - Pan + Hel fire Specials in a fan pattern.
 - Inverted Blaze (Torch hammer) is now also triggered by the Skull Special (excluding Hel Special). If Aspect of Moros is equipped, skull special is the only way to trigger Inverted Blaze.
 - Fix bugged Exceptional Talent for Dagger Specials when Hel Attacks are equipped.
@@ -295,7 +297,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.9.0...HEAD
+[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.10.0...HEAD
+[1.10.0]: https://github.com/adi1998/WeaponFusion/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/adi1998/WeaponFusion/compare/1.8.1...1.9.0
 [1.8.1]: https://github.com/adi1998/WeaponFusion/compare/1.8.0...1.8.1
 [1.8.0]: https://github.com/adi1998/WeaponFusion/compare/1.7.2...1.8.0
