@@ -873,14 +873,14 @@ function mod.CycleAspectsDown(screen)
 		if game.TraitData[traitName] and game.Contains(screen.WeaponMinorAspectData[weaponName], traitName) then
 			traitData2 = game.TraitData[traitName:gsub("_Secondary$", "")]
 		end
-		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData2.WeaponKitGrannyModel, DestinationId = components["WeaponImageData"..row..weaponName].Id })
+		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData2.WeaponKitGrannyModel, DestinationId = components["WeaponImageData"..row..weaponName].Id, CopyFromPrev = true })
 	else
 		local aspectIndex = screen.ScrollState[index].PrimaryIndex
 		local numAspects = #(screen.WeaponList[index].PrimaryAspects)
 		local newAspectIndex =  (aspectIndex - 1 + 1) % numAspects + 1
 		local traitData1 = game.TraitData[screen.WeaponList[index].PrimaryAspects[newAspectIndex]]
 		screen.ScrollState[index].PrimaryIndex = newAspectIndex
-		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData1.WeaponKitGrannyModel, DestinationId = components["WeaponImageData1"..weaponName].Id })
+		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData1.WeaponKitGrannyModel, DestinationId = components["WeaponImageData1"..weaponName].Id, CopyFromPrev = true })
 	end
 	game.PlaySound({ Name = "/SFX/Menu Sounds/GeneralWhooshMENU" })
 	mod.CreateAspectInfoItem(button)
@@ -906,14 +906,14 @@ function mod.CycleAspectsUp(screen)
 		if game.TraitData[traitName] and game.Contains(screen.WeaponMinorAspectData[weaponName], traitName) then
 			traitData2 = game.TraitData[traitName:gsub("_Secondary$", "")]
 		end
-		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData2.WeaponKitGrannyModel, DestinationId = components["WeaponImageData"..row..weaponName].Id })
+		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData2.WeaponKitGrannyModel, DestinationId = components["WeaponImageData"..row..weaponName].Id, CopyFromPrev = true })
 	else
 		local aspectIndex = screen.ScrollState[index].PrimaryIndex
 		local numAspects = #(screen.WeaponList[index].PrimaryAspects)
 		local newAspectIndex =  (aspectIndex - 1 - 1) % numAspects + 1
 		local traitData1 = game.TraitData[screen.WeaponList[index].PrimaryAspects[newAspectIndex]]
 		screen.ScrollState[index].PrimaryIndex = newAspectIndex
-		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData1.WeaponKitGrannyModel, DestinationId = components["WeaponImageData1"..weaponName].Id })
+		game.SetAnimation({ Name = weaponData.UpgradeScreenKitAnimation .. "_FusionScreen", GrannyModel = traitData1.WeaponKitGrannyModel, DestinationId = components["WeaponImageData1"..weaponName].Id, CopyFromPrev = true })
 	end
 	game.PlaySound({ Name = "/SFX/Menu Sounds/GeneralWhooshMENU" })
 	mod.CreateAspectInfoItem(button)

@@ -3,7 +3,8 @@
 ## [Unreleased]
 
 - Pan + Hel fire Specials in a fan pattern.
-- Inverted Blaze (Torch hammer) is now also triggered by the Skull Special (excluding Hel Special).
+- Inverted Blaze (Torch hammer) is now also triggered by the Skull Special (excluding Hel Special). If Aspect of Moros is equipped, skull special is the only way to trigger Inverted Blaze.
+- Fix bugged Exceptional Talent for Dagger Specials when Hel Attacks are equipped.
 
 ## [1.9.0] - 2026-12-02
 

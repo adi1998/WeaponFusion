@@ -506,36 +506,54 @@ function mod.PatchChargeStageModifiers()
         for modifierIndex, modifier in ipairs(traitData.ChargeStageModifiersArray) do
             if game.Contains(modifier.ValidWeapons or {}, "WeaponStaffBall") then
                 local duplicate = 0
-                if modifier.TraitName and mod.AspectTraitData[modifier.TraitName.."_Secondary"] then
+                if modifier.TraitName == "LobGunAspect" then
+                    modifier.ValidWeapons = {"WeaponLobSpecial"}
                     local newModifier = game.DeepCopyTable(modifier)
                     newModifier.TraitName = modifier.TraitName .. "_Secondary"
                     table.insert(newChargeStageModifier, newModifier)
                     duplicate = duplicate + 1
                 end
-                if modifier.FalseTraitName and mod.AspectTraitData[modifier.TraitName.."_Secondary"] then
-                    local newModifier = game.DeepCopyTable(modifier)
-                    newModifier.FalseTraitName = nil
-                    newModifier.FalseTraitNames = { modifier.FalseTraitName, modifier.FalseTraitName .. "_Secondary" }
-                    replaceChargeStageModifier[modifierIndex] = newModifier
-                    duplicate = duplicate + 1
+                if ( modifier.FalseTraitName == "LobGunAspect" or (modifier.FalseTraitNames and game.Contains(modifier.FalseTraitNames, "LobGunAspect")) ) then
+                    if game.Contains( modifier.ValidWeapons, "WeaponLob" ) then
+                        modifier.ValidWeapons = game.DeepCopyTable(modifier.ValidWeapons)
+                        game.RemoveValueAndCollapse(modifier.ValidWeapons, "WeaponLobSpecial")
+                        game.RemoveValueAndCollapse(modifier.ValidWeapons, "WeaponLob")
+                        modifier.FalseTraitName = nil
+                        modifier.FalseTraitNames = modifier.FalseTraitNames or {modifier.FalseTraitName}
+                        local newModifier = game.DeepCopyTable(modifier)
+                        game.RemoveValueAndCollapse(newModifier.FalseTraitNames, "LobGunAspect")
+                        if game.IsEmpty(newModifier.FalseTraitNames) then
+                            newModifier.FalseTraitNames = nil
+                        end
+                        replaceChargeStageModifier[modifierIndex] = newModifier
+                        duplicate = duplicate + 1
+
+                        newModifier = game.DeepCopyTable(newModifier)
+                        newModifier.ValidWeapons = {"WeaponLob"}
+                        newModifier.FalseTraitNames = { "LobGunAspect" }
+                        table.insert(newChargeStageModifier, newModifier)
+
+                        newModifier = game.DeepCopyTable(newModifier)
+                        newModifier.ValidWeapons = {"WeaponLobSpecial"}
+                        newModifier.FalseTraitName = nil
+                        newModifier.FalseTraitNames = {"LobGunAspect", "LobGunAspect_Secondary"}
+                        table.insert(newChargeStageModifier, newModifier)
+                    else
+                        modifier.FalseTraitNames = modifier.FalseTraitNames or {modifier.FalseTraitName}
+                        table.insert(modifier.FalseTraitNames, "LobGunAspect_Secondary")
+                        if game.Contains(modifier.FalseTraitNames, "SuitComboAspect") then
+                            table.insert(modifier.FalseTraitNames, "SuitComboAspect_Secondary")
+                        end
+                    end
                 end
                 if modifier.TraitNames then
                     local newModifier
                     for index, traitName in ipairs(modifier.TraitNames) do
-                        if mod.AspectTraitData[traitName.."_Secondary"] then
+                        if traitName == "LobGunAspect" then
+                            modifier.ValidWeapons = {"WeaponLobSpecial"}
                             newModifier = game.DeepCopyTable(modifier)
-                            newModifier.TraitNames[index] = traitName .. "_Secondary"
+                            newModifier.TraitNames[index] = "LobGunAspect_Secondary"
                             table.insert(newChargeStageModifier, newModifier)
-                            duplicate = duplicate + 1
-                        end
-                    end
-                end
-                if modifier.FalseTraitNames then
-                    local newModifier = game.DeepCopyTable(modifier)
-                    for index, traitName in ipairs(modifier.FalseTraitNames) do
-                        if mod.AspectTraitData[traitName.."_Secondary"] then
-                            table.insert(newModifier.FalseTraitNames, traitName .. "_Secondary")
-                            replaceChargeStageModifier[modifierIndex] = newModifier
                             duplicate = duplicate + 1
                         end
                     end
