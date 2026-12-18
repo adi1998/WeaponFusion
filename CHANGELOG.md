@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix crash when picking up a weapon while sprinting.
+
 ## [1.10.0] - 2026-12-11
 
 - Pan + Hel fire Specials in a fan pattern.

@@ -869,11 +869,15 @@ function UnfuseHelper(weaponName)
 end
 
 modutil.mod.Path.Wrap("PickupWeaponKit", function (base, weaponKit, ...)
+    game.EndRamWeapons({ Id = game.CurrentRun.Hero.ObjectId })
+    game.wait(0.02)
     UnfuseHelper(weaponKit.Name)
     return base(weaponKit, ...)
 end)
 
 modutil.mod.Path.Wrap("OpenWeaponUpgradeScreen", function (base, args)
+    game.EndRamWeapons({ Id = game.CurrentRun.Hero.ObjectId })
+    game.wait(0.02)
     UnfuseHelper(args.WeaponName)
     return base(args)
 end)
