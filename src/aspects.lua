@@ -4173,3 +4173,22 @@ game.OverwriteTableKeys(game.ProjectileData, {
 })
 
 game.TraitData.TorchEnhancedAttackTrait.OnWeaponFiredFunctions.ValidWeapons = {"WeaponBlink", "WeaponSprint", "WeaponLobSpecial"}
+
+game.TraitData.TorchEnhancedAttackTrait.CustomNameWithRequirements = {
+	GameStateRequirements =
+	{
+		{
+			Path = {"CurrentRun", "Hero", "TraitDictionary"},
+			HasNone = { "LobGunAspect" },
+		},
+		{
+			Path = {"CurrentRun", "Hero", "Weapons"},
+			HasAll = {"WeaponLobSpecial"}
+		},
+		{
+			Path = {"CurrentRun", "Hero", "TraitDictionary"},
+			HasAll = {"TorchDetonateAspect"}
+		}
+	},
+	Name = "TorchEnhancedAttackTrait_Moros_Skull",
+}

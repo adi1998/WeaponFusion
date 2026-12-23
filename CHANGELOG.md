@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Fix Inverted Blaze being broken.
+- Inverted Blaze should show the alternate description when Moros + Skull is fused.
+
 ## [1.10.1] - 2026-12-18
 
 - Fix crash when picking up a weapon while sprinting.

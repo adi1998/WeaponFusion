@@ -153,6 +153,15 @@ local traitTextList = {
         Description = "Your {$Keywords.Attack} stays within reach, and explodes after landing your {$Keywords.SpecialSet} or {#BoldFormatGraft}{$TooltipData.ExtractData.Duration} Sec.",
     },
 
+    -- hammers
+
+    {
+      Id = "TorchEnhancedAttackTrait_Moros_Skull",
+      InheritFrom = "BaseBoon",
+      DisplayName = "Inverted Blaze",
+      Description = "Your {$Keywords.AttackSet} linger for {#UpgradeFormat}+{$TooltipData.ExtractData.DurationIncrease} Sec. {#Prev} and launch back towards you after you {$Keywords.Special}. "
+    },
+
     -- Stat lines
     {
         Id = "WeaponFusion_SequentialAttackBasedamageIncrease1",

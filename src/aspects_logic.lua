@@ -1162,7 +1162,10 @@ modutil.mod.Path.Wrap("TorchSprintRecall", function (base, weaponData, functionA
 	if game.HeroHasTrait("LobGunAspect_Secondary") and triggerArgs.name == "WeaponLobSpecial" then
 		return
 	end
-	if game.HeroHasTrait("TorchDetonateAspect") and triggerArgs.name ~= "WeaponLobSpecial" then
+	if game.HeroHasTrait("TorchDetonateAspect") and triggerArgs.name ~= "WeaponLobSpecial" and game.CurrentRun.Hero.Weapons.WeaponLobSpecial then
+		return
+	end
+	if not game.HeroHasTrait("TorchDetonateAspect") and triggerArgs.name == "WeaponLobSpecial" then
 		return
 	end
 	return base(weaponData, functionArgs, triggerArgs)
