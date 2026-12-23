@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-23
+
 - Fix Inverted Blaze being broken.
 - Inverted Blaze should show the alternate description when Moros + Skull is fused.
 
@@ -304,7 +306,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.10.1...HEAD
+[unreleased]: https://github.com/adi1998/WeaponFusion/compare/1.10.2...HEAD
+[1.10.2]: https://github.com/adi1998/WeaponFusion/compare/1.10.1...1.10.2
 [1.10.1]: https://github.com/adi1998/WeaponFusion/compare/1.10.0...1.10.1
 [1.10.0]: https://github.com/adi1998/WeaponFusion/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/adi1998/WeaponFusion/compare/1.8.1...1.9.0
